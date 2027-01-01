@@ -10,7 +10,7 @@ const MODELS = {
   renovation: { url: '/renovation.glb', rot: -Math.PI / 2 },
   cleaning: { url: '/cleaning.glb', rot: 0 },
 }
-Object.values(MODELS).forEach((m) => useGLTF.preload(m.url))
+useGLTF.preload('/house.glb')
 
 // Eine Einstellung pro Abschnitt: [Position x,y,z, Blickziel x,y,z]
 // house = Ersatzeinstellung, falls das eigene Modell fehlt
