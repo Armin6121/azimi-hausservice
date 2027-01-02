@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@theme { --font-sans: "Inter Variable", system-ui, sans-serif; }
+body { background: #F5F5F3; color: #111; hyphens: manual; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
+:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+
+/* Barrierefreiheit: große Schrift */
+html[data-font] h1, html[data-font] h2 { overflow-wrap: anywhere; hyphens: auto; }
+html[data-font] header { flex-wrap: wrap; }
+@media (max-width: 767px) {
+  html[data-font] main section { padding-left: 10px; padding-right: 10px; }
+  html[data-font] [data-card] { padding: 16px; }
+}
+
+/* Barrierefreiheit: Kontrast */
+html.high-contrast body,
+html.high-contrast :is([class*="text-[#555]"], [class*="text-[#555]"] *) { color: #000; }
+html.high-contrast main :is(p, li, address, figcaption, summary) { font-weight: 500; }
+html.high-contrast [data-card] { background: #fff; border: 3px solid #000; backdrop-filter: none; }
+html.high-contrast :is(main, header) :is(a[class*="rounded-full"], button) { border: 2px solid #fff; box-shadow: 0 0 0 3px #000; }
+html.high-contrast :focus-visible { outline: 4px solid #000; outline-offset: 5px; }
+
+/* Barrierefreiheit: wenig Bewegung */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
